@@ -1,0 +1,62 @@
+/* Import Luxury Typography */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Global App Structural Rules */
+.stApp {
+    background-color: #F8F5F2 !important; /* Beige Canvas */
+    font-family: 'Poppins', sans-serif !important;
+    color: #4A4A4A;
+}
+
+/* Glassmorphic Luxury Container Blocks */
+.glass-card {
+    background: rgba(255, 255, 255, 0.65) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    border-radius: 20px !important;
+    padding: 30px !important;
+    box-shadow: 0 10px 30px 0 rgba(220, 198, 224, 0.25) !important;
+    margin-bottom: 25px !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.glass-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 15px 35px 0 rgba(248, 215, 232, 0.4) !important;
+}
+
+/* Premium Product Match Highlight Card */
+.best-match-card {
+    border: 2px solid #D4AF37 !important; /* Light Gold Accent */
+    background: linear-gradient(145deg, rgba(255,255,255,0.8), rgba(248,215,232,0.4)) !important;
+}
+
+/* Gradient Action Buttons Styling */
+div.stButton > button {
+    background: linear-gradient(135deg, #DCC6E0 0%, #F8D7E8 100%) !important;
+    color: #4A4A4A !important;
+    border: none !important;
+    padding: 12px 35px !important;
+    font-weight: 600 !important;
+    border-radius: 30px !important;
+    box-shadow: 0 4px 15px rgba(220, 198, 224, 0.4) !important;
+    transition: all 0.3s ease !important;
+    width: auto !important;
+}
+
+div.stButton > button:hover {
+    transform: scale(1.03) !important;
+    box-shadow: 0 6px 20px rgba(248, 215, 232, 0.6) !important;
+    color: #000000 !important;
+}
+
+/* Universal Sticky Premium Footer */
+.luxury-footer {
+    border-top: 1px solid #DCC6E0;
+    padding: 20px 0;
+    margin-top: 50px;
+    text-align: center;
+    background-color: #FFFFFF;
+    border-radius: 20px 20px 0 0;
+}
