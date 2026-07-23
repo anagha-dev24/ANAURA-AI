@@ -16,9 +16,25 @@ def inject_global_stylesheet():
     st.markdown(
         """
         <style>
-        [data-testid="stSidebar"] { display: none !important; width: 0px !important; }
-        [data-testid="collapsedControl"] { display: none !important; }
-        [data-testid="stHeader"] { display: none !important; }
+        /* Hide the entire sidebar section, navigation container, and collapse arrow */
+        section[data-testid="stSidebar"], 
+        div[data-testid="stSidebar"], 
+        [data-testid="stSidebarNav"], 
+        [data-testid="collapsedControl"] {
+            display: none !important;
+            visibility: hidden !important;
+            width: 0px !important;
+        }
+        
+        /* Hide default top header decoration */
+        [data-testid="stHeader"] { 
+            display: none !important; 
+        }
+        
+        /* Adjust top padding so content doesn't sit too low */
+        .block-container { 
+            padding-top: 2rem !important; 
+        }
         </style>
         """,
         unsafe_allow_html=True
@@ -27,7 +43,7 @@ def inject_global_stylesheet():
     # Load your custom external CSS
     try:
         with open("style.css", "r") as f:
-            st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+           st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
     except FileNotFoundError:
         st.warning("style.css not found, skipping external styles.")
 
@@ -80,10 +96,10 @@ st.session_state.render_footer = render_luxury_footer
 # 5. Multipage Directory Router Definitions
 pages = {
     "Navigation": [
-        st.Page("pages/1_Home.py", title="🌸 Home Landing", icon="🏠"),
-        st.Page("pages/2_Skin_Quiz.py", title="🧪 Skin Type Quiz", icon="🧴"),
-        st.Page("pages/3_Product_Prediction.py", title="✨ Product Prediction", icon="💄"),
-        st.Page("pages/4_Prediction_Result.py", title="🏆 Prediction Results", icon="🌟")
+        st.Page("views/1_Home.py", title="🌸 Home Landing", icon="🏠"),
+        st.Page("views/2_Skin_Quiz.py", title="🧪 Skin Type Quiz", icon="🧴"),
+        st.Page("views/3_Product_Prediction.py", title="✨ Product Prediction", icon="💄"),
+        st.Page("views/4_Prediction_Result.py", title="🏆 Prediction Results", icon="🌟")
     ]
 }
 
